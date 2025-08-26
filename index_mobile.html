@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سحوبات آيفون – نسخة موبايل</title>
+  <meta name="description" content="صفحة هبوط عربية متجاوبة بالكامل للموبايل مع عدّاد ونموذج اشتراك.">
+  <meta property="og:title" content="سحوبات آيفون – شارك الآن">
+  <meta property="og:description" content="ادخل السحب على iPhone – نسخة محسّنة للموبايل.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/iphone-og.png">
+  <meta name="theme-color" content="#0ea5e9">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ["Tajawal", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial"] },
+        boxShadow: { glow: "0 10px 30px rgba(14,165,233,.35)" }
+      } }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body { overflow-x: hidden; }
+    body { font-family: 'Tajawal', sans-serif; }
+    .shine { position: relative; overflow: hidden; }
+    .shine::after { content: ""; position: absolute; inset: 0; translate: -100% 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.18) 50%, transparent 100%); animation: shine 3.2s infinite; }
+    @keyframes shine { to { translate: 100% 0; } }
+    .modal{ display:none; } .modal.open{ display:flex; }
+    .hp{ position:absolute !important; left:-10000px !important; top:auto !important; width:1px !important; height:1px !important; overflow:hidden; }
+    img, video { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="bg-slate-950 text-white selection:bg-sky-300/30">
+  <!-- Header -->
+  <header class="bg-sky-500/10 border-b border-white/10 backdrop-blur sticky top-0 z-40">
+    <div class="w-full px-4 mx-auto md:max-w-6xl py-3 flex items-center justify-between">
+      <a href="#" class="text-lg font-extrabold tracking-wide">🔹 سحب الآيفون</a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden sm:flex gap-6 text-sm text-slate-200/90">
+        <a class="hover:text-white" href="#how">طريقة الاشتراك</a>
+        <a class="hover:text-white" href="#prize">الهدية</a>
+        <a class="hover:text-white" href="#faq">الأسئلة</a>
+      </nav>
+
+      <!-- CTA Desktop -->
+      <a href="#form" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 font-bold shadow-glow transition">اشترك الآن</a>
+
+      <!-- Mobile Hamburger -->
+      <button id="menuBtn" aria-label="القائمة" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 hover:bg-white/5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="sm:hidden hidden border-t border-white/10">
+      <div class="px-4 py-3 space-y-3">
+        <a class="block py-2 hover:text-white" href="#how">طريقة الاشتراك</a>
+        <a class="block py-2 hover:text-white" href="#prize">الهدية</a>
+        <a class="block py-2 hover:text-white" href="#faq">الأسئلة</a>
+        <a href="#form" class="block w-full text-center px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 font-bold shadow-glow transition">اشترك الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(1200px_500px_at_50%_-10%,rgba(14,165,233,.25),transparent)]"></div>
+    <div class="w-full px-4 mx-auto md:max-w-6xl pt-8 sm:pt-10 pb-10 sm:pb-14 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-10 items-center">
+      <div>
+        <p class="inline-flex items-center gap-2 text-[11px] sm:text-xs bg-white/10 rounded-full px-3 py-1 border border-white/10">🎉 سحب حقيقى • 📍 غير تابع لشركة Apple</p>
+        <h1 class="mt-3 sm:mt-4 text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+          اربح <span class="text-sky-400">iPhone</span> جديد!
+        </h1>
+        <p class="mt-3 sm:mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">سجّل بياناتك وادخل السحب قبل انتهاء العدّ التنازلي. فائز واحد سيتم اختياره عشوائيًا وفق الشروط.</p>
+
+        <!-- Countdown -->
+        <div class="mt-5 sm:mt-6 grid grid-cols-4 gap-2 sm:gap-3 text-center" id="countdown">
+          <div class="bg-white/5 rounded-2xl p-3 sm:p-4"><div class="text-2xl sm:text-3xl font-extrabold" id="d">05</div><div class="text-[11px] sm:text-xs text-slate-300">أيام</div></div>
+          <div class="bg-white/5 rounded-2xl p-3 sm:p-4"><div class="text-2xl sm:text-3xl font-extrabold" id="h">00</div><div class="text-[11px] sm:text-xs text-slate-300">ساعات</div></div>
+          <div class="bg-white/5 rounded-2xl p-3 sm:p-4"><div class="text-2xl sm:text-3xl font-extrabold" id="m">00</div><div class="text-[11px] sm:text-xs text-slate-300">دقائق</div></div>
+          <div class="bg-white/5 rounded-2xl p-3 sm:p-4"><div class="text-2xl sm:text-3xl font-extrabold" id="s">00</div><div class="text-[11px] sm:text-xs text-slate-300">ثوانٍ</div></div>
+        </div>
+
+        <a href="#form" class="mt-5 sm:mt-6 inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 font-bold shadow-glow transition w-full sm:w-auto justify-center">ادخل السحب الآن →</a>
+        <p class="mt-3 text-xs text-slate-400">* هذا السحب مستقل وغير مرتبط أو برعاية Apple.</p>
+      </div>
+
+      <!-- Prize card -->
+      <div class="shine">
+        <div class="relative bg-gradient-to-b from-white/10 to-white/5 border border-white/10 rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl backdrop-blur w-full">
+          <div class="aspect-[4/3] bg-white/5 rounded-2xl flex items-center justify-center overflow-hidden w-full">
+            <img src="images/iphone-og.png" alt="iPhone" class="rounded-xl shadow-lg w-full max-w-md mx-auto object-contain">
+          </div>
+          <div class="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-sm">
+            <div class="bg-white/5 rounded-xl p-3"><span class="text-slate-300">الموديل:</span> iPhone (اختيارك)</div>
+            <div class="bg-white/5 rounded-xl p-3"><span class="text-slate-300">اللون:</span> أسود / فضي</div>
+            <div class="bg-white/5 rounded-xl p-3"><span class="text-slate-300">السعة:</span> 128GB</div>
+          </div>
+          <p class="mt-3 text-xs text-slate-400">يمكنك تعديل الموديل/اللون/السعة حسب العرض الفعلي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="py-10 sm:py-14 border-t border-white/10 bg-slate-900/30">
+    <div class="w-full px-4 mx-auto md:max-w-6xl">
+      <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold">طريقة الاشتراك</h2>
+      <div class="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-white/5 rounded-2xl p-5 sm:p-6 border border-white/10">
+          <div class="text-2xl sm:text-3xl">📝</div>
+          <h3 class="mt-2 sm:mt-3 font-bold text-base sm:text-lg">املأ النموذج</h3>
+          <p class="text-slate-300 text-sm mt-2">الاسم والبريد فقط. رقم الهاتف اختياري للإخطار السريع.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5 sm:p-6 border border-white/10">
+          <div class="text-2xl sm:text-3xl">📧</div>
+          <h3 class="mt-2 sm:mt-3 font-bold text-base sm:text-lg">فعّل اشتراكك</h3>
+          <p class="text-slate-300 text-sm mt-2">سيصلك بريد للتأكيد (Double-opt-in) للحفاظ على جودة المشاركات.</p>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-5 sm:p-6 border border-white/10">
+          <div class="text-2xl sm:text-3xl">🏆</div>
+          <h3 class="mt-2 sm:mt-3 font-bold text-base sm:text-lg">انتظر السحب</h3>
+          <p class="text-slate-300 text-sm mt-2">نعلن الفائز علنًا ونراسله خلال 24–72 ساعة مع إثبات السحب.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section id="form" class="py-10 sm:py-14">
+    <div class="w-full px-4 mx-auto md:max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
+      <div class="bg-white/5 rounded-3xl p-5 sm:p-8 border border-white/10 shadow-xl w-full">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold">سجّل دخولك للسحب</h2>
+        <p class="mt-2 text-slate-300 text-sm">املأ البيانات بدقة. سيتم استبعاد المشاركات الوهمية أو المكررة.</p>
+        <form class="mt-5 sm:mt-6 grid gap-4" id="entryForm" novalidate>
+          <label class="grid gap-1">
+            <span class="text-sm">الاسم الكامل</span>
+            <input required name="name" type="text" placeholder="مثال: أحمد محمد" class="px-4 py-3 rounded-xl bg-slate-900 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400 w-full">
+          </label>
+          <label class="grid gap-1">
+            <span class="text-sm">البريد الإلكتروني</span>
+            <input required name="email" type="email" placeholder="example@email.com" class="px-4 py-3 rounded-xl bg-slate-900 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400 w-full">
+          </label>
+          <label class="grid gap-1">
+            <span class="text-sm">رقم الهاتف (اختياري)</span>
+            <input name="phone" type="tel" placeholder="01XXXXXXXXX" class="px-4 py-3 rounded-xl bg-slate-900 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400 w-full">
+          </label>
+          <label class="grid gap-1">
+            <span class="text-sm">المحافظة / المدينة</span>
+            <input name="city" type="text" placeholder="مثال: القاهرة" class="px-4 py-3 rounded-xl bg-slate-900 border border-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400 w-full">
+          </label>
+
+          <!-- Honeypot -->
+          <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off">
+
+          <!-- Agreements -->
+          <label class="flex items-start gap-3 text-sm">
+            <input id="agreeTerms" type="checkbox" class="mt-1 size-5" required>
+            <span>أوافق على <button type="button" data-modal="termsModal" class="underline decoration-dotted hover:text-sky-300">الشروط والأحكام</button> و <button type="button" data-modal="privacyModal" class="underline decoration-dotted hover:text-sky-300">سياسة الخصوصية</button>.</span>
+          </label>
+          <label class="flex items-start gap-3 text-sm text-slate-300">
+            <input id="agreeMarketing" type="checkbox" class="mt-1 size-5">
+            <span>أوافق على استلام العروض والتحديثات التسويقية (اختياري ويمكن إلغاؤه لاحقًا).</span>
+          </label>
+
+          <!-- CTA mirrors the affiliate link -->
+          <a href="https://www.transictiopool.wiki/click?offer_id=31890&pub_id=266021&pub_click_id=ADD_CLICK_ID_HERE&site=PASS_SITE_HERE"
+             target="_blank"
+             class="mt-2 px-5 sm:px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 font-bold shadow-glow transition text-center block w-full">
+             اشترك في السحب
+          </a>
+          <p id="formMsg" class="text-sm mt-2"></p>
+        </form>
+      </div>
+
+      <div class="space-y-6 w-full">
+        <div class="bg-gradient-to-b from-emerald-500/10 to-white/5 rounded-3xl p-5 sm:p-6 border border-white/10 w-full">
+          <h3 class="font-bold text-lg">الشفافية والالتزام</h3>
+          <ul class="mt-3 list-disc pr-5 text-slate-300 text-sm space-y-1">
+            <li>السحب حقيقي وسيتم توثيق عملية الاختيار بالفيديو.</li>
+            <li>غير تابع أو برعاية من Apple بأي شكل.</li>
+            <li>مسموح بمشاركة واحدة لكل شخص. المشاركات المكررة تُستبعد.</li>
+            <li>الإعلان عن الفائز ونشر الأحرف الأولى من اسمه وبلده فقط.</li>
+            <li>في حال تعذر التواصل مع الفائز خلال 7 أيام، يتم اختيار بديل.</li>
+          </ul>
+        </div>
+        <div class="bg-white/5 rounded-3xl p-5 sm:p-6 border border-white/10 w-full">
+          <h3 class="font-bold text-lg">ملاحظات قانونية هامة</h3>
+          <p class="mt-2 text-sm text-slate-300">تحقق من القوانين المحلية الخاصة بالمسابقات والسحوبات. قد تحتاج إلى رخصة/إخطار أو استثناء ضريبي حسب بلدك. لا تجمع بيانات أكثر من اللازم، ووفّر طريقة واضحة لإلغاء الاشتراك.</p>
+        </div>
+        <div class="bg-white/5 rounded-3xl p-5 sm:p-6 border border-white/10 w-full">
+          <h3 class="font-bold text-lg">أساليب منع الاحتيال</h3>
+          <ul class="mt-2 list-disc pr-5 text-slate-300 text-sm space-y-1">
+            <li>تفعيل البريد (Double-opt-in) لتأكيد المشاركات.</li>
+            <li>حقل مصيدة للروبوت (Honeypot) + قيود سرعة الإرسال (Rate-limit) من جانب الخادم.</li>
+            <li>التحقق من تكرار البريد/الهاتف قبل اعتماد الاشتراك.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prize details -->
+  <section id="prize" class="py-10 sm:py-14 border-t border-white/10 bg-slate-900/30">
+    <div class="w-full px-4 mx-auto md:max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
+      <div class="order-2 md:order-1">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold">تفاصيل الهدية</h2>
+        <ul class="mt-4 text-slate-300 text-sm space-y-2 list-disc pr-5">
+          <li>آيفون جديد بضمان رسمي (الموديل حسب المخزون والميزانية).</li>
+          <li>التسليم خلال 7–21 يومًا من إعلان الفائز.</li>
+          <li>الشحن المحلي مجاني؛ الشحن الدولي—إن وُجد—قد يتطلب مساهمة.</li>
+        </ul>
+      </div>
+      <div class="order-1 md:order-2">
+        <div class="aspect-[16/10] bg-white/5 border border-white/10 rounded-3xl flex items-center justify-center overflow-hidden w-full">
+          <img src="images/iphone-og.png" alt="Banner" class="w-full max-w-md rounded-xl shadow-lg object-contain">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-10 sm:py-14">
+    <div class="w-full px-4 mx-auto md:max-w-6xl">
+      <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold">الأسئلة الشائعة</h2>
+      <div class="mt-4 sm:mt-6 divide-y divide-white/10">
+        <details class="group py-3 sm:py-4">
+          <summary class="flex cursor-pointer items-center justify-between">
+            <span class="font-bold">هل السحب مجاني؟</span>
+            <span class="transition group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-2 text-slate-300 text-sm">نعم، الاشتراك مجاني تمامًا ولا توجد أي رسوم مخفية.</p>
+        </details>
+        <details class="group py-3 sm:py-4">
+          <summary class="flex cursor-pointer items-center justify-between">
+            <span class="font-bold">متى سيتم إعلان الفائز؟</span>
+            <span class="transition group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-2 text-slate-300 text-sm">بنهاية العدّ التنازلي الموضّح بالأعلى. سنقوم بالإعلان عبر البريد ووسائل التواصل.</p>
+        </details>
+        <details class="group py-3 sm:py-4">
+          <summary class="flex cursor-pointer items-center justify-between">
+            <span class="font-bold">كيف يتم الاختيار؟</span>
+            <span class="transition group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-2 text-slate-300 text-sm">اختيار عشوائي من بين المشاركات المُفعّلة فقط، مع استبعاد المكررات والروبوتات.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 sm:py-10">
+    <div class="w-full px-4 mx-auto md:max-w-6xl grid md:grid-cols-3 gap-6 items-start">
+      <div>
+        <div class="font-extrabold text-lg">🔹 سحب الآيفون</div>
+        <p class="mt-2 text-slate-300 text-sm">© <span id="year">2025</span> جميع الحقوق محفوظة. غير تابع لشركة Apple.</p>
+      </div>
+      <div class="text-sm text-slate-300">
+        <div class="font-bold">روابط</div>
+        <ul class="mt-2 space-y-1">
+          <li><button type="button" data-modal="termsModal" class="underline decoration-dotted hover:text-sky-300">الشروط والأحكام</button></li>
+          <li><button type="button" data-modal="privacyModal" class="underline decoration-dotted hover:text-sky-300">سياسة الخصوصية</button></li>
+        </ul>
+      </div>
+      <div class="text-sm text-slate-300">
+        <div class="font-bold">تواصل</div>
+        <p class="mt-2">واتساب: <a class="hover:text-sky-300 underline decoration-dotted" href="https://wa.me/201000000000" target="_blank" rel="noopener">+20 100 000 0000</a></p>
+        <p class="mt-1">الإيميل: <a class="hover:text-sky-300 underline decoration-dotted" href="mailto:info@example.com">info@example.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Terms Modal -->
+  <div id="termsModal" class="modal fixed inset-0 bg-black/60 items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-2xl">
+      <div class="flex items-center justify-between gap-4">
+        <h3 class="text-lg font-bold">الشروط والأحكام</h3>
+        <button data-close class="p-2 rounded-lg hover:bg-white/5" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="mt-4 text-sm text-slate-300 space-y-2 max-h-[60vh] overflow-y-auto">
+        <p>هذا مجرد مثال لنص الشروط والأحكام. يرجى استبداله بنصك القانوني.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Modal -->
+  <div id="privacyModal" class="modal fixed inset-0 bg-black/60 items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-2xl">
+      <div class="flex items-center justify-between gap-4">
+        <h3 class="text-lg font-bold">سياسة الخصوصية</h3>
+        <button data-close class="p-2 rounded-lg hover:bg-white/5" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="mt-4 text-sm text-slate-300 space-y-2 max-h-[60vh] overflow-y-auto">
+        <p>هذا مجرد مثال لنص سياسة الخصوصية. يرجى استبداله بنصك القانوني.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Countdown
+    const dEl=document.getElementById('d'),hEl=document.getElementById('h'),mEl=document.getElementById('m'),sEl=document.getElementById('s');
+    const end=new Date(Date.now()+5*24*60*60*1000);
+    function tick(){
+      const now=new Date(); const diff=end-now;
+      if(diff<=0){dEl.textContent=hEl.textContent=mEl.textContent=sEl.textContent='00'; return;}
+      const d=Math.floor(diff/86400000), h=Math.floor((diff/3600000)%24), m=Math.floor((diff/60000)%60), s=Math.floor((diff/1000)%60);
+      dEl.textContent=String(d).padStart(2,'0'); hEl.textContent=String(h).padStart(2,'0'); mEl.textContent=String(m).padStart(2,'0'); sEl.textContent=String(s).padStart(2,'0');
+    }
+    setInterval(tick,1000); tick();
+
+    // Modal helpers
+    document.querySelectorAll('[data-modal]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id=btn.getAttribute('data-modal'); document.getElementById(id).classList.add('open');
+      });
+    });
+    document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>btn.closest('.modal').classList.remove('open')));
+    document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',(e)=>{ if(e.target===m) m.classList.remove('open'); }));
+
+    // year
+    document.querySelectorAll('#year').forEach(el=>el.textContent=new Date().getFullYear());
+  </script>
+</body>
+</html>
